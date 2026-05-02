@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tagbilaran City | The City of Friendship</title>
+    <style>
+        :root {
+            --primary-blue: #0077be; /* Ocean Blue */
+            --dark-blue: #003366;    /* Navy */
+            --sky-blue: #e0f2fe;     /* Very Light Sky */
+            --accent-yellow: #FFD700;
+            --white: #ffffff;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Aesthetic Blue Palette Background */
+        body {
+            font-family: 'Poppins', 'Segoe UI', sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #2c3e50;
+            background-color: #f0f9ff;
+            background-image: radial-gradient(var(--sky-blue) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* Responsive Images Style */
+        .feature-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .about-img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin-top: 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+            color: var(--white);
+            padding: 2.5rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-yellow);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 2px;
+        }
+
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.05);
+        }
+
+        .nav-btn {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 24px;
+            margin: 5px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            transition: var(--transition);
+            border: none;
+            box-shadow: 0 4px 0px var(--dark-blue);
+        }
+
+        .nav-btn:hover {
+            background-color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0px #001a33;
+            color: var(--accent-yellow);
+        }
+
+        .nav-btn:active {
+            transform: translateY(2px);
+            box-shadow: 0 0px 0px transparent;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 51, 102, 0.6), rgba(0, 119, 190, 0.4)), 
+                        url('https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&q=80&w=1200');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        /* Content Sections */
+        section { padding: 5rem 10%; }
+        .container { max-width: 1100px; margin: auto; }
+
+        h2 {
+            color: var(--dark-blue);
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        h2::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 5px;
+            background: var(--primary-blue);
+            margin: 10px auto;
+            border-radius: 5px;
+        }
+
+        .card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,119,190,0.1);
+            transition: var(--transition);
+            border-left: 8px solid var(--primary-blue);
+        }
+
+        .card:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 35px rgba(0,119,190,0.2);
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Table Design */
+        .table-container {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        table th {
+            background-color: var(--dark-blue);
+            color: var(--white);
+            padding: 18px;
+            text-align: left;
+        }
+
+        table td {
+            padding: 15px;
+            border-bottom: 1px solid #eef2f3;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: var(--dark-blue);
+            color: var(--white);
+            padding: 50px;
+            border-radius: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-around;
+            text-align: center;
+        }
+
+        .contact-item h4 { color: var(--accent-yellow); margin-bottom: 5px; }
+
+        footer {
+            background: var(--dark-blue);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 4px solid var(--primary-blue);
+        }
+
+        html { scroll-behavior: smooth; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>TAGBILARAN CITY</h1>
+        <p>Bohol's Gateway to the World</p>
+    </header>
+
+    <nav>
+        <a href="#about" class="nav-btn">About</a>
+        <a href="#location" class="nav-btn">Location</a>
+        <a href="#tourism" class="nav-btn">Tourism</a>
+        <a href="#officials" class="nav-btn">Officials</a>
+        <a href="#contact" class="nav-btn">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <div>
+            <h1>The City of Friendship</h1>
+            <p style="font-size: 1.3rem;">Where progress meets paradise.</p>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <h2>About the City</h2>
+        <div class="card">
+            <img src="https://images.unsplash.com/photo-1516690561799-46d8f74f9abf?auto=format&fit=crop&q=80&w=1000" alt="Bohol Landscape" class="about-img">
+            <p style="margin-top:20px;">Tagbilaran is a vibrant coastal city and the capital of Bohol. It serves as the province's main commercial center while maintaining the charm of a small-town community. It is famously called the <strong>"City of Friendship"</strong> because of the legendary hospitality of the local Tagbilaranons.</p>
+        </div>
+    </section>
+
+    <section id="location" style="background-color: var(--sky-blue);">
+        <div class="container">
+            <h2>Our Location</h2>
+            <div class="card-grid">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1467377750770-120463198633?auto=format&fit=crop&q=80&w=500" alt="Coastal View" class="feature-img">
+                    <h3>Coastal Beauty</h3>
+                    <p>Situated on the southwestern part of Bohol, overlooking the crystal-clear Cebu Strait.</p>
+                </div>
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&q=80&w=500" alt="Travel Hub" class="feature-img">
+                    <h3>Travel Hub</h3>
+                    <p>Primary entry point for tourists via the Tagbilaran Fast Craft Terminal and the nearby Panglao Airport.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tourism" class="container">
+        <h2>Tourism Highlights</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1621360841013-c7683c659ec6?auto=format&fit=crop&q=80&w=500" alt="Historical Landmark" class="feature-img">
+                <h3 style="color:var(--primary-blue)">Blood Compact Shrine</h3>
+                <p>A historical site marking the 1565 Sandugo between Miguel López de Legazpi and Datu Sikatuna.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bbaa?auto=format&fit=crop&q=80&w=500" alt="Church" class="feature-img">
+                <h3 style="color:var(--primary-blue)">St. Joseph Cathedral</h3>
+                <p>A majestic religious landmark standing at the heart of the city’s historic plaza.</p>
+            </div>
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1518509562904-e7ef99cdcc86?auto=format&fit=crop&q=80&w=500" alt="Ocean" class="feature-img">
+                <h3 style="color:var(--primary-blue)">Ocean Views</h3>
+                <p>Enjoy the scenic KBP Park or take a short trip to the world-famous beaches of Panglao Island.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="officials" style="background-color: var(--sky-blue);">
+        <div class="container">
+            <h2>City Officials</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Position</th>
+                            <th>Name</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>City Mayor</strong></td>
+                            <td>Hon. Jane Yap</td>
+                        </tr>
+                        <tr>
+                            <td><strong>City Vice Mayor</strong></td>
+                            <td>Hon. Adam Relson Jala</td>
+                        </tr>
+                        <tr>
+                            <td><strong>City Council</strong></td>
+                            <td>Members of the Sangguniang Panlungsod</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="container">
+        <h2>Get in Touch</h2>
+        <div class="contact-box">
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=300" alt="Office" class="feature-img" style="height:100px;">
+                <h4>📍 Visit Us</h4>
+                <p>City Hall, J.A. Clarin St.<br>Tagbilaran City, Bohol</p>
+            </div>
+            <div class="contact-item">
+                <img src="https://images.unsplash.com/photo-1520923642038-b4259ace9789?auto=format&fit=crop&q=80&w=300" alt="Phone" class="feature-img" style="height:100px;">
+                <h4>📞 Call Us</h4>
+                <p>(038) 411-2222</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Tagbilaran City Promotional Portal | Stay Blue, Stay Friendly</p>
+    </footer>
+
+</body>
+</html>
